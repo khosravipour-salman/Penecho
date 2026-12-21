@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>محصولات - پنگو</title>
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/rastikerdar/samim-font@v4.0.5/dist/Samim.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/products.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="ناوبری اصلی">
+            <div class="navbar__left">
+                <a class="brand-mark" href="/" aria-label="صفحه اصلی">
+                    <img src="{% static 'store/images/logo.png' %}" alt="لوگوی سایت">
+                </a>
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="navbar__links">
+                    <a href="/contact/">ارتباط با ما</a>
+                    <a href="/products/">محصولات</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'orders' %}">خریدها</a>
+                    <a href="{% url 'cart' %}">سبد خرید</a>
+                    <a href="{% url 'logout' %}">خروج</a>
+                    {% else %}
+                    <a href="{% url 'login' %}">ورود</a>
+                    <a href="{% url 'signup' %}">ثبت‌نام</a>
+                    {% endif %}
+                </div>
+            </div>
+            <a class="brand" href="/" aria-label="صفحه اصلی">
+                <img src="{% static 'store/images/brandname-image.png' %}" alt="پنگو">
+                <span class="brand__tagline" dir="rtl">طبیعت نزدیک، در کف دستانت.</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        {% for section in sections %}
+        <section class="products-page" aria-label="{{ section.title }}">
+            <span class="products-page__badge">{{ section.title }}</span>
+            <div class="products-grid">
+                {% for product in section.products %}
+                <article class="product-card">
+                    <a class="product-card__link" href="{% url 'category-product-detail' product.slug section.slug %}">
+                        <div class="product-card__frame">
+                            <img class="product-card__frame-image" src="{% static 'store/images/frames/' %}{{ product.frame }}" alt="">
+                            {% if product.image_url %}
+                            <img class="product-card__product" src="{{ product.image_url }}" alt="{{ product.name }}">
+                            {% else %}
+                            <img class="product-card__product" src="{% static 'store/images/products/' %}{{ product.image }}" alt="{{ product.name }}">
+                            {% endif %}
+                        </div>
+                        <h2 class="product-card__name">{{ product.name }}</h2>
+                        <p class="product-card__price">{{ product.price }} تومان</p>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </main>
+    <script src="{% static 'store/js/navbar.js' %}"></script>
+</body>
+</html>

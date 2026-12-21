@@ -1,0 +1,85 @@
+.orders-page {
+    width: min(1120px, calc(100% - 40px));
+    margin: 30px auto 60px;
+    direction: rtl;
+}
+
+.orders-page h1 {
+    margin: 0 0 24px;
+    color: #319b50;
+}
+
+.orders-list {
+    display: grid;
+    gap: 18px;
+}
+
+.order-card {
+    border: 1px solid #c9cdc4;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.order-card__header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 18px;
+    border-bottom: 1px solid #c9cdc4;
+}
+
+.order-card__header div {
+    display: grid;
+    gap: 5px;
+}
+
+.order-card__header small {
+    color: #777e76;
+}
+
+.order-card__paid {
+    color: #319b50;
+}
+
+.order-card__items {
+    padding: 8px 18px;
+}
+
+.order-item {
+    min-height: 54px;
+    display: grid;
+    grid-template-columns: 1fr 120px 150px;
+    align-items: center;
+    gap: 12px;
+}
+
+.order-item + .order-item {
+    border-top: 1px solid #d7d9cf;
+}
+
+.orders-empty {
+    padding: 50px;
+    border: 1px solid #c9cdc4;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.orders-empty a {
+    color: #319b50;
+}
+
+@media (max-width: 720px) {
+    .orders-page {
+        width: calc(100% - 24px);
+    }
+
+    .order-card__header {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-item {
+        grid-template-columns: 1fr;
+        padding: 10px 0;
+    }
+}

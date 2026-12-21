@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>خریدهای من - پنگو</title>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/orders.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="ناوبری اصلی">
+            <div class="navbar__left">
+                <a class="brand-mark" href="/" aria-label="صفحه اصلی"><img src="{% static 'store/images/logo.png' %}" alt="لوگوی سایت"></a>
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+                <div class="navbar__links">
+                    <a href="{% url 'contact' %}">ارتباط با ما</a>
+                    <a href="{% url 'products' %}">محصولات</a>
+                    <a href="{% url 'orders' %}">خریدها</a>
+                    <a href="{% url 'cart' %}">سبد خرید</a>
+                    <a href="{% url 'logout' %}">خروج</a>
+                </div>
+            </div>
+            <a class="brand" href="/" aria-label="صفحه اصلی"><img src="{% static 'store/images/brandname-image.png' %}" alt="پنگو"><span class="brand__tagline">طبیعت نزدیک، در کف دستانت.</span></a>
+        </nav>
+    </header>
+
+    <main class="orders-page">
+        <h1>خریدهای من</h1>
+        {% if orders %}
+        <div class="orders-list">
+            {% for order in orders %}
+            <article class="order-card">
+                <header class="order-card__header">
+                    <div><small>شماره خرید</small><strong>{{ order.id }}</strong></div>
+                    <div><small>زمان خرید</small><strong>{{ order.created_at|date:"Y/m/d - H:i" }}</strong></div>
+                    <div><small>مبلغ کل</small><strong>{{ order.total_amount }} ریال</strong></div>
+                    <div><small>وضعیت</small><strong class="order-card__paid">پرداخت موفق</strong></div>
+                </header>
+                <div class="order-card__items">
+                    {% for item in order.items.all %}
+                    <div class="order-item">
+                        <span>{{ item.product_name }}</span>
+                        <span>تعداد: {{ item.quantity }}</span>
+                        <strong>{{ item.subtotal }} ریال</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <section class="orders-empty">
+            <p>هنوز خریدی ثبت نشده است.</p>
+            <a href="{% url 'products' %}">مشاهده محصولات</a>
+        </section>
+        {% endif %}
+    </main>
+    <script src="{% static 'store/js/navbar.js' %}"></script>
+</body>
+</html>

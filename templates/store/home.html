@@ -1,0 +1,90 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>فروشگاه لوازم التحریر سبز</title>
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/rastikerdar/samim-font@v4.0.5/dist/Samim.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/home.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="ناوبری اصلی">
+            <div class="navbar__left">
+                <a class="brand-mark" href="/" aria-label="صفحه اصلی">
+                    <img src="{% static 'store/images/logo.png' %}" alt="لوگوی سایت">
+                </a>
+
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="navbar__links">
+                    <a href="/contact/">ارتباط با ما</a>
+                    <a href="/products/">محصولات</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'orders' %}">خریدها</a>
+                    <a href="{% url 'cart' %}">سبد خرید</a>
+                    <a href="{% url 'logout' %}">خروج</a>
+                    {% else %}
+                    <a href="{% url 'login' %}">ورود</a>
+                    <a href="{% url 'signup' %}">ثبت‌نام</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <a class="brand" href="/" aria-label="صفحه اصلی">
+                <img src="{% static 'store/images/brandname-image.png' %}" alt="پنگو">
+                <span class="brand__tagline" dir="rtl">طبیعت نزدیک، در کف دستانت.</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="journey" aria-label="سفر زندگی مداد">
+            <div class="journey__stage">
+                <img class="journey__arrow journey__arrow--left" src="{% static 'store/images/crayon-arrows.png' %}" alt="" aria-hidden="true">
+                <img class="journey__illustration" src="{% static 'store/images/pencil-life-journey.png' %}" alt="سفر زندگی مداد">
+                <img class="journey__arrow journey__arrow--right" src="{% static 'store/images/crayon-arrows.png' %}" alt="" aria-hidden="true">
+            </div>
+
+            <div class="journey__captions">
+                <p class="journey__caption journey__caption--right">پایان من، آغاز زندگی <span class="new-life">تازه‌ایست</span></p>
+                <p class="journey__caption">با هر خط، بخشی از داستانت شدم</p>
+                <p class="journey__caption journey__caption--left"><mark>از دل طبیعت،</mark> با کیفیتی ماندگار <span class="born">متولد</span> شدیم</p>
+            </div>
+        </section>
+
+        <section class="categories" aria-label="دسته‌بندی محصولات">
+            <a class="category" href="/products/writing/" aria-label="نوشت‌افزار">
+                <div class="category__frame">
+                    <img class="category__frame-image" src="{% static 'store/images/categories/frame-1.png' %}" alt="">
+                    <img class="category__product category__product--pen" src="{% static 'store/images/categories/pen.png' %}" alt="نوشت‌افزار">
+                </div>
+                <span class="category__title">نوشت‌افزار</span>
+            </a>
+
+            <a class="category" href="/products/art/" aria-label="هنر و خلاقیت">
+                <div class="category__frame">
+                    <img class="category__frame-image" src="{% static 'store/images/categories/frame-2.png' %}" alt="">
+                    <img class="category__product category__product--guash" src="{% static 'store/images/categories/guash.png' %}" alt="هنر و خلاقیت">
+                </div>
+                <span class="category__title">هنر و خلاقیت</span>
+            </a>
+
+            <a class="category" href="/products/tools/" aria-label="آموزش و ابزار">
+                <div class="category__frame">
+                    <img class="category__frame-image" src="{% static 'store/images/categories/frame-3.png' %}" alt="">
+                    <img class="category__product category__product--tools" src="{% static 'store/images/categories/tools.png' %}" alt="آموزش و ابزار">
+                </div>
+                <span class="category__title">آموزش و ابزار</span>
+            </a>
+        </section>
+    </main>
+    <script src="{% static 'store/js/navbar.js' %}"></script>
+</body>
+</html>

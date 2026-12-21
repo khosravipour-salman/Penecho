@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>پرداخت آزمایشی موفق - پنگو</title>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+</head>
+<body>
+    <main class="checkout-page">
+        <section class="checkout-card checkout-card--success">
+            <div class="checkout-card__success-icon">✓</div>
+            <h1>پرداخت آزمایشی موفق بود</h1>
+            <p>سبد خرید شما خالی شد و هیچ مبلغی دریافت نشد.</p>
+            <a href="{% url 'products' %}">بازگشت به محصولات</a>
+        </section>
+    </main>
+</body>
+</html>

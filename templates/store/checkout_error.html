@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>خطا در پرداخت آزمایشی - پنگو</title>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+</head>
+<body>
+    <main class="checkout-page">
+        <section class="checkout-card checkout-card--success">
+            <h1>پرداخت آزمایشی انجام نشد</h1>
+            <p>{{ error }}</p>
+            <a href="{% url 'cart' %}">بازگشت به سبد خرید</a>
+        </section>
+    </main>
+</body>
+</html>

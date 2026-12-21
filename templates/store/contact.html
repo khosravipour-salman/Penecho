@@ -1,0 +1,85 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ارتباط با ما - پنگو</title>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/contact.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="ناوبری اصلی">
+            <div class="navbar__left">
+                <a class="brand-mark" href="/" aria-label="صفحه اصلی"><img src="{% static 'store/images/logo.png' %}" alt="لوگوی سایت"></a>
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+                <div class="navbar__links">
+                    <a href="{% url 'contact' %}">ارتباط با ما</a>
+                    <a href="{% url 'products' %}">محصولات</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'orders' %}">خریدها</a>
+                    <a href="{% url 'cart' %}">سبد خرید</a>
+                    <a href="{% url 'logout' %}">خروج</a>
+                    {% else %}
+                    <a href="{% url 'login' %}">ورود</a>
+                    <a href="{% url 'signup' %}">ثبت‌نام</a>
+                    {% endif %}
+                </div>
+            </div>
+            <a class="brand" href="/" aria-label="صفحه اصلی"><img src="{% static 'store/images/brandname-image.png' %}" alt="پنگو"><span class="brand__tagline">طبیعت نزدیک، در کف دستانت.</span></a>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        <section class="contact-page__info" aria-label="اطلاعات تماس">
+            <span class="contact-page__badge">ارتباط با ما</span>
+            <h1>با پنگو در تماس باشید</h1>
+            <p class="contact-page__intro">هر سوالی درباره محصولات، سفارش یا همکاری دارید، خوشحال می‌شویم به شما پاسخ بدهیم.</p>
+
+            <div class="contact-details">
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">☎</span>
+                    <div><small>تلفن</small><strong>{{ phone }}</strong></div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">✉</span>
+                    <div><small>ایمیل</small><strong>{{ email }}</strong></div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">⌖</span>
+                    <div><small>آدرس</small><strong>{{ address }}</strong></div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">◷</span>
+                    <div><small>ساعات پاسخ‌گویی</small><strong>{{ hours }}</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-page__form" aria-label="فرم ارسال پیام">
+            {% if sent %}
+            <p class="contact-page__success">پیام شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم.</p>
+            {% endif %}
+            <h2>پیام خود را برای ما بنویسید</h2>
+            <form method="post">
+                {% csrf_token %}
+                <label>نام و نام خانوادگی
+                    <input type="text" name="name" placeholder="مثلاً نیلوفر احمدی" required>
+                </label>
+                <label>ایمیل
+                    <input type="email" name="email" placeholder="example@mail.com" required>
+                </label>
+                <label>موضوع
+                    <input type="text" name="subject" placeholder="موضوع پیام">
+                </label>
+                <label>پیام
+                    <textarea name="message" rows="5" placeholder="متن پیام شما..." required></textarea>
+                </label>
+                <button type="submit">ارسال پیام</button>
+            </form>
+        </section>
+    </main>
+    <script src="{% static 'store/js/navbar.js' %}"></script>
+</body>
+</html>

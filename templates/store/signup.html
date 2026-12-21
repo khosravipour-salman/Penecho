@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ثبت‌نام - پنگو</title>
+    <link rel="stylesheet" href="{% static 'store/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/auth.css' %}">
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>ثبت‌نام</h1>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">ایجاد حساب کاربری</button>
+            </form>
+            <p>قبلاً حساب دارید؟ <a href="{% url 'login' %}">ورود</a></p>
+            <a class="auth-card__back" href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+        </section>
+    </main>
+</body>
+</html>
