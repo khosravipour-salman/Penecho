@@ -80,6 +80,41 @@ class ProductsViewTests(TestCase):
             reverse("category-product-detail", args=["sakura-pen", "bestsellers"]),
         )
 
+    def test_products_page_has_all_products_button_without_pagination(self):
+        response = self.client.get(reverse("products"))
+
+        self.assertContains(response, "تمامی محصولات")
+        self.assertContains(response, reverse("all-products"))
+        self.assertContains(response, "<title>محصولات - پنکو</title>", html=True)
+        self.assertContains(response, 'class="products-page__all"')
+        self.assertNotContains(response, 'class="pagination"')
+
+    def test_all_products_page_lists_products_with_pagination(self):
+        for number in range(24):
+            Product.objects.update_or_create(
+                slug=f"pagination-product-{number}",
+                defaults={
+                    "name": f"محصول صفحه‌بندی {number}",
+                    "price": 100000 + number,
+                    "static_image": "01.png",
+                    "stock": 10,
+                    "is_active": True,
+                },
+            )
+
+        response = self.client.get(reverse("all-products"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context["all_products"]), 16)
+        self.assertEqual(response.context["page_obj"].number, 1)
+        self.assertTrue(response.context["page_obj"].has_next())
+        self.assertContains(response, 'class="pagination"')
+
+        response = self.client.get(reverse("all-products"), {"page": 2})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["page_obj"].number, 2)
+        self.assertContains(response, "محصول صفحه‌بندی")
+
     def test_product_detail_page_renders_selected_product(self):
         response = self.client.get(reverse("product-detail", args=["deli-stapler"]))
 

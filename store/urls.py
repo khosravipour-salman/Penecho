@@ -16,6 +16,7 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('checkout/callback/', views.checkout_callback, name='checkout-callback'),
     path('products/', views.products, name='products'),
+    path('products/all/', views.all_products, name='all-products'),
     path('products/<str:category>/', views.products, name='category-products'),
     path('product/<str:slug>/', views.product_detail, name='product-detail'),
     path('product/<str:slug>/<str:category>/', views.product_detail, name='category-product-detail'),

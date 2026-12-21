@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.conf import settings
 import random
@@ -196,7 +197,7 @@ def checkout(request):
     payload = {
         "merchant_id": ZARINPAL_MERCHANT_ID,
         "amount": amount_iranian_rial,
-        "description": "پرداخت آزمایشی سفارش پنگو",
+        "description": "پرداخت آزمایشی سفارش پنکو",
         "callback_url": callback_url,
     }
     try:
@@ -367,6 +368,35 @@ def products(request, category=None):
         }[section_name]
         sections.append({"title": section_name, "slug": section_slug, "products": section_products})
     return render(request, 'store/products.html', {"sections": sections})
+
+
+def all_products(request):
+    def persian_number(value):
+        western = f"{value:,}"
+        return western.translate(str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹،"))
+
+    product_queryset = Product.objects.filter(
+        is_active=True
+    ).prefetch_related("categories").order_by("name")
+    paginator = Paginator(product_queryset, 16)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    frame_names = random_frame_order()
+    products = []
+    for index, product in enumerate(page_obj.object_list):
+        products.append({
+            "slug": product.slug,
+            "name": product.name,
+            "price": persian_number(product.price),
+            "image": product.static_image,
+            "image_url": product.image.url if product.image else "",
+            "description": product.description,
+            "frame": frame_names[index % len(frame_names)],
+        })
+    return render(request, "store/products.html", {
+        "all_products": products,
+        "page_obj": page_obj,
+        "paginator": paginator,
+    })
 
 
 def product_detail(request, slug, category=None):
