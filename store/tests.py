@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 from django.contrib.auth.models import Group
 from django.contrib import admin
+from django.core.management import call_command
 from unittest.mock import patch, MagicMock
 import json
 
@@ -163,6 +164,17 @@ class ProductsViewTests(TestCase):
         response = self.client.get(reverse("cart"))
 
         self.assertContains(response, 'href="/products/"')
+
+    def test_seed_dummy_data_is_idempotent_and_creates_expected_records(self):
+        call_command("seed_dummy_data")
+        call_command("seed_dummy_data")
+
+        self.assertEqual(Product.objects.count(), 90)
+        for username in ("sara", "nima", "maryam", "reza", "tina"):
+            user = User.objects.get(username=username)
+            self.assertTrue(Cart.objects.filter(user=user).exists())
+            self.assertFalse(CartItem.objects.filter(cart__user=user).exists())
+            self.assertEqual(user.orders.count(), 2)
 
     def test_admin_does_not_register_groups(self):
         self.assertNotIn(Group, admin.site._registry)
