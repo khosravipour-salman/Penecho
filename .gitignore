@@ -1,0 +1,45 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Django local data and uploads
+db.sqlite3
+db.sqlite3-journal
+media/
+*.log
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.secret
+secrets.json
+
+# SSH private keys and key material
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.pem
+*.key
+
+# SSH key files created in this project
+eval "$(ssh-agent -s)"
+eval "$(ssh-agent -s)".pub
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
